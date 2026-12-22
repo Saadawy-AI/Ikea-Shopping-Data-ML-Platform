@@ -1,224 +1,178 @@
-# 🛒 IKEA Shopping — Admin Panel + Data & ML Extension
+<div align="center">
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-Swing-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
-  <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/XGBoost-AA4A44?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
+# 🛒 IKEA Shopping Analytics Platform
+
+### Operational Application · Data Warehouse · Sales Forecasting
+
+<p>
+  <img src="https://img.shields.io/badge/Java-Swing-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java Swing">
+  <img src="https://img.shields.io/badge/SQL%20Server-OLTP-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+  <img src="https://img.shields.io/badge/Python-Data%20Engineering-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Star%20Schema-Warehouse-2874A6?style=for-the-badge" alt="Star Schema">
+  <img src="https://img.shields.io/badge/XGBoost-Forecasting-AA4A44?style=for-the-badge" alt="XGBoost">
+  <img src="https://img.shields.io/badge/Streamlit-Live%20Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit">
 </p>
 
----
+[**Launch the live analytics dashboard ↗**](https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/)
 
-## 📌 Overview
+**An end-to-end project connecting an operational retail application to an analytical warehouse, forecasting model, and interactive dashboard.**
 
-A two-layer project: an operational **Java Swing admin panel** backed by SQL Server, extended with a **Data Engineering + Machine Learning** layer that turns the operational sales data into a forecasting dashboard.
-
-**🚀 Live demo:** https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/
+</div>
 
 ---
 
-## 🏗 Project Structure
+## 🧭 Project overview
 
-```
-ikea-shopping-data-ml-extension/
-├── java-app/              # Original admin panel (Java Swing + SQL Server)
-├── data_generation/       # Generates realistic historical sales data
-├── etl/                   # ETL pipeline: SQL Server -> Data Warehouse (SQLite)
-├── ml/                    # XGBoost training for sales forecasting
-├── dashboard/             # Streamlit dashboard (actual sales + forecast)
-├── Images/                # Screenshots used in this README
-└── requirements.txt       # Python dependencies for the Data/ML layer
-```
+The platform has two connected layers:
 
----
+1. **Operational system:** a Java Swing administration application backed by Microsoft SQL Server.
+2. **Data and analytics extension:** synthetic sales-data generation, SQL Server extraction, dimensional modelling, an SQLite Star Schema warehouse, XGBoost forecasting, and a Streamlit dashboard.
 
-## 🗄 Database Design
+The project demonstrates how transactional data can be transformed into structured analytical data for reporting and forecasting.
 
-The database (`Ikea_Shopping`) has 10 tables: Users, Products, Categories, Orders, Order_Items, Cart, Cart_Items, Addresses, Payments, and Reviews, all defined in `java-app/script.sql`.
+## 🏗️ Architecture
 
-**ER Diagram:**
-
-![Database ER Diagram](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/1-%20database-er-diagram.png)
-
-**Schema script (SQL Server Management Studio):**
-
-![Database creation script](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/2-%20database-script.png)
-
----
-
-## ⚙️ Technologies Used
-
-| Category           | Tools                                      |
-|--------------------|--------------------------------------------|
-| Admin Panel        | Java Swing, MS SQL Server                  |
-| Security           | SHA-256 password hashing                   |
-| Data Generation    | Python, realistic time-series simulation   |
-| ETL                | Python, SQLite (Star Schema)               |
-| ML Model           | XGBoost, feature engineering               |
-| Dashboard          | Streamlit                                  |
-
----
-
-## 🖥 1) java-app/ — Admin Panel (OLTP)
-
-A desktop CRUD application built with **Java Swing**, backed by **MS SQL Server**.
-
-- Login system with **SHA-256** password hashing (`PasswordUtils.java`)
-- Role-based access control (Admin / User)
-- CRUD panels: Products, Orders, Users (`ProductsPanel.java`, `OrdersPanel.java`, `UsersPanel.java`)
-- Dashboard panel showing live KPIs (`DashboardPanel.java`)
-
-### 🚀 How to Run
-
-### 1. Set up the database
-```bash
-# Run java-app/script.sql on your SQL Server instance to create the database and schema.
+```mermaid
+flowchart LR
+    A[Java Swing Admin App] --> B[(SQL Server OLTP)]
+    G[Sales Data Generator] --> B
+    B --> C[Python ETL]
+    C --> D[(SQLite Data Warehouse)]
+    D --> E[XGBoost Forecasting]
+    D --> F[Streamlit Analytics]
+    E --> F
 ```
 
-### 2. Configure the connection
-Update the connection details in `DatabaseConnection.java` if needed (default uses Windows Integrated Security on a local server).
+## 🧩 Main components
 
-### 3. Launch the application
-```bash
-java -jar ikea_shopping.jar
-```
-
-Or run `run.bat`, or open the project in NetBeans and run it directly. The prebuilt jar is in `java-app/dist/` or `java-app/`.
-
-### 🎬 Screenshots
-
-**Login screen:**
-
-![Java app login screen](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/3-%20java-app-login.png)
-
-**Dashboard (live KPIs):**
-
-![Java app dashboard](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/4-%20java-app-dashboard.png)
-
-**Products CRUD:**
-
-![Java app products CRUD](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/5-%20java-app-products-crud.png)
-
-**Orders CRUD:**
-
-![Java app orders CRUD](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/6-%20java-app-orders-crud.png)
-
----
-
-## 🔄 2) Data & ML Extension (data_generation / etl / ml / dashboard)
-
-This layer was added on top of the same SQL Server database, without modifying any Java code. It turns the operational data into an analytics-ready data product:
-
-```
-┌──────────────────┐     ┌──────────────┐     ┌──────────────────┐
-│  IKEA Swing App   │ --> │  SQL Server   │ --> │  ETL Pipeline     │
-│  (CRUD + Orders)  │     │  (OLTP)       │     │  Extract/Transform│
-└──────────────────┘     └──────────────┘     └────────┬──────────┘
-                                                          ▼
-                                                ┌──────────────────┐
-                                                │  warehouse.db     │
-                                                │  (SQLite, Star    │
-                                                │  Schema)          │
-                                                └────────┬──────────┘
-                                                          ▼
-                                  ┌───────────────────────┴────────────────┐
-                                  ▼                                        ▼
-                        ┌──────────────────┐                   ┌──────────────────┐
-                        │  ML Model          │                   │  Streamlit         │
-                        │  (XGBoost Forecast)│ ───────────────> │  Dashboard          │
-                        └──────────────────┘                   └──────────────────┘
-```
-
-| Folder | File | Purpose |
+| Layer | Implementation | Responsibility |
 |---|---|---|
-| `data_generation/` | `generate_sales_data.py` | Generates 18 months of realistic historical sales data and inserts it into SQL Server |
-| `etl/` | `etl_pipeline.py` | Extract from SQL Server → Transform into a Star Schema → Load into `warehouse.db` |
-| `ml/` | `train_forecast_model.py` | Feature engineering + trains an XGBoost model to forecast daily sales per product |
-| `dashboard/` | `app.py` | Streamlit dashboard showing actual sales + forecast |
+| Operational app | Java Swing | Login, roles, product/order/user management, KPI dashboard |
+| OLTP database | Microsoft SQL Server | Transactional retail data |
+| Data generation | Python | Creates reproducible historical sales records for analytics experiments |
+| ETL | Python | Extracts source data and transforms it into a Star Schema |
+| Data warehouse | SQLite | Stores fact and dimension tables in `warehouse.db` |
+| Forecasting | XGBoost | Predicts daily product sales using time-based features |
+| Analytics UI | Streamlit | Displays sales performance and forecast results |
 
----
+## 🗄️ Warehouse model
 
-### ❓ Why Synthetic Data?
+The ETL layer converts operational data into a dimensional model.
 
-The original data in the database is very limited (about 5 products, very few orders) and not enough to train a real time series model. The `generate_sales_data.py` script generates data with a realistic time pattern (monthly seasonality + weekly pattern + growth trend + random noise) using a fixed `seed` for reproducible results.
+| Table | Role |
+|---|---|
+| `fact_sales` | Daily sales metrics by product |
+| `dim_product` | Product attributes |
+| `dim_date` | Calendar attributes for time-based analysis |
 
-**Important note if asked in an interview:** the historical data is synthetic because the original demo data is too limited for training. The pipeline and schema themselves are designed to work on real data in exactly the same way, if it becomes available.
+The Java application database includes tables for users, products, categories, orders, order items, carts, addresses, payments, and reviews.
 
----
+### Data warehouse flow
 
-### 🚀 How to Run (in order)
+```text
+SQL Server (OLTP)
+       │
+       ▼
+Python extraction and transformation
+       │
+       ▼
+SQLite warehouse.db
+       │
+       ├──────────────► Analytics dashboard
+       │
+       └──────────────► XGBoost forecasting
+```
 
-All scripts connect to SQL Server using the same method as `DatabaseConnection.java` (Windows Integrated Security), so they run directly on your machine without any changes.
+## 🔮 Forecasting approach
+
+The forecasting extension uses engineered calendar and historical features, including:
+
+- Day of week and month
+- Weekend indicator
+- Previous-day and previous-week sales lags
+- Seven-day rolling mean
+
+Evaluation uses a **time-based split** (the last 15% of observations as the test period) rather than a random split. The project reports MAE and RMSE in its model outputs.
+
+> **Data transparency:** the sales history generated for model development is synthetic because the original demonstration database contains too few transactions for a meaningful forecasting experiment. The pipeline structure is designed to process real transactional records when available.
+
+## 🖥️ Live dashboard
+
+[![Open Streamlit dashboard](https://img.shields.io/badge/Open%20Live%20Dashboard-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/)
+
+The hosted dashboard uses a fixed data and model snapshot because the local SQL Server instance is not exposed to the public internet.
+
+## 🖼️ Screenshots and diagrams
+
+### Database design
+
+![Database ER diagram](https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/1-%20database-er-diagram.png)
+
+### SQL Server schema
+
+![Database schema script](https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/2-%20database-script.png)
+
+### Desktop application
+
+| Login | Dashboard |
+|---|---|
+| ![Login screen](https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/3-%20java-app-login.png) | ![Desktop dashboard](https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/4-%20java-app-dashboard.png) |
+
+### Streamlit analytics
+
+![Streamlit sales dashboard](https://raw.githubusercontent.com/Saadawy-AI/Ikea-Shopping-Data-ML-Platform/main/Images/7-%20streamlit-dashboard.png)
+
+## 🗂️ Repository structure
+
+```text
+Ikea-Shopping-Data-ML-Platform/
+├── java-app/          # Java Swing application and SQL Server scripts
+├── data_generation/   # Historical sales-data generator
+├── etl/               # SQL Server → Star Schema ETL
+├── ml/                # XGBoost sales forecasting
+├── dashboard/         # Streamlit dashboard
+├── Images/            # Screenshots and diagrams
+└── requirements.txt   # Python-layer dependencies
+```
+
+## 🚀 Run the data and ML pipeline
+
+The Python layer connects to the same SQL Server database used by the desktop application. Update local database connection settings where required.
 
 ```bash
 pip install -r requirements.txt
 
-# 1) Generate realistic historical data into SQL Server
+# 1. Generate historical sales data
 cd data_generation
 python generate_sales_data.py
 
-# 2) ETL: from SQL Server -> local Data Warehouse (SQLite)
+# 2. Build the analytical warehouse
 cd ../etl
 python etl_pipeline.py
 
-# 3) Train the forecasting model
+# 3. Train the forecast model
 cd ../ml
 python train_forecast_model.py
 
-# 4) Run the dashboard
+# 4. Start the dashboard
 cd ../dashboard
 streamlit run app.py
 ```
 
----
+To launch the desktop application, first execute `java-app/script.sql` in SQL Server, configure the database connection in the Java application, and run it from the project or its provided launcher.
 
-### 🧠 Technical Details
+## 🔭 Potential extensions
 
-- **Star Schema**: `fact_sales` (sales aggregated daily per product) + `dim_product` + `dim_date`
-- **Features used in the model**: day of week, month, weekend flag, lag-1, lag-7, 7-day rolling mean
-- **Model evaluation**: time-based split — last 15% of the data is the test set, not a random split, since this is a time series problem
-- **Metrics**: MAE and RMSE
-- **Forecasting**: recursive forecasting for 14 days ahead, using predicted values as inputs for subsequent days
-
----
-
-### 🔗 Live Demo
-
-🔗 https://saadawy-ai-ikea-shopping-dashboardapp-kpdswe.streamlit.app/
-
-The hosted version of the dashboard runs on a fixed data snapshot (`warehouse.db` + `forecast_model.joblib` included in this repo), since the SQL Server instance is local and not reachable from the internet.
-
-### 🎬 Screenshots
-
-**Main dashboard — actual sales + forecast:**
-
-![Streamlit dashboard](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/7-%20streamlit-dashboard.png)
-
-**Product selector:**
-
-![Streamlit product selector](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/8-%20streamlit-product-selector.png)
-
-**Top 10 products table:**
-
-![Streamlit top products table](https://github.com/Saadawy-AI/Ikea_Shopping/blob/main/Images/9-%20streamlit-top-products.png)
-
----
-
-## 🚀 Future Extensions
-
-- Replace `warehouse.db` (SQLite) with PostgreSQL or Azure Synapse if the project grows
-- Use Airflow to schedule the ETL periodically instead of running it manually
-- Add anomaly detection on inventory movement (stock_qty) to catch unusual changes
-- Add an "Open Analytics" button inside the Swing app itself (`ProcessBuilder`) to launch the dashboard
-
----
+- Schedule recurring ingestion and ETL with Apache Airflow.
+- Migrate the analytical warehouse to a managed warehouse as scale requirements grow.
+- Add data-quality checks and pipeline monitoring.
+- Add inventory analytics and anomaly detection.
 
 ## 👤 Author
 
-**Mohamed Saadawy**  
-📎 [GitHub](https://github.com/Saadawy-AI) · [LinkedIn](https://linkedin.com/in/muhammad-saadawy) · [Portfolio](https://saadawy-ai.github.io/My-Portfolio/)
+**Muhammad Mostafa Saadawy**  
+[GitHub](https://github.com/Saadawy-AI) · [LinkedIn](https://www.linkedin.com/in/muhammad-saadawy) · [Portfolio](https://saadawy-portfolio.vercel.app)
 
 ---
 
-> *This project combines a full CRUD desktop application with a modern Data Engineering and ML pipeline, demonstrating end-to-end ownership from operational systems to analytics and forecasting.*
+<p align="center"><sub>Data Engineering · Dimensional modelling · Retail analytics · Forecasting</sub></p>
