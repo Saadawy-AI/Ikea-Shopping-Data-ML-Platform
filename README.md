@@ -176,3 +176,5 @@ To launch the desktop application, first execute `java-app/script.sql` in SQL Se
 ---
 
 <p align="center"><sub>Data Engineering · Dimensional modelling · Retail analytics · Forecasting</sub></p>
+
+<!-- Profile repository ordering refresh: position 5 of 14 -->
